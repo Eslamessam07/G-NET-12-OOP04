@@ -1,0 +1,43 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Text;
+
+namespace G_NET_12_OOP04
+{
+    public class Ticket
+    {
+        private static int counter = 0;
+
+        public int TicketId { get; }
+        public string MovieName { get; set; }
+        public decimal Price { get; private set; }
+
+        public decimal PriceAfterTax => Price * 1.14m;
+
+        public Ticket(string movieName, decimal price)
+        {
+            counter++;
+            TicketId = counter;
+            MovieName = movieName;
+            Price = price;
+        }
+
+        // Overloading
+        public void SetPrice(decimal price)
+        {
+            Price = price;
+            Console.WriteLine($"Setting price directly: {Price}");
+        }
+
+        public void SetPrice(decimal basePrice, decimal multiplier)
+        {
+            Price = basePrice * multiplier;
+            Console.WriteLine($"Setting price with multiplier: {basePrice} x {multiplier} = {Price}");
+        }
+
+        public virtual void PrintTicket()
+        {
+            Console.WriteLine($"Ticket #{TicketId} | {MovieName} | Price: {Price} EGP | After Tax: {PriceAfterTax:F2} EGP");
+        }
+    }
+}
