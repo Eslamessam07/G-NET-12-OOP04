@@ -74,6 +74,7 @@ namespace G_NET_12_OOP04
         {
             Console.WriteLine("\n========== Process Single Ticket ==========");
             t.PrintTicket();
+
         }
     }
 }
